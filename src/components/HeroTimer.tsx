@@ -51,13 +51,6 @@ export function HeroTimer({ tasks, mode, showLockInTip = false }: HeroTimerProps
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_35%_25%,rgba(255,255,255,0.08),transparent_55%)] pointer-events-none" />
 
         <div className="relative z-10 text-center">
-          {isIdle && (
-            <div className="inline-flex items-center gap-1.5 mb-3 px-3 py-0.5 rounded-full bg-white/10 text-[0.6rem] font-bold tracking-[0.16em] uppercase text-white/60 font-[family-name:var(--font-display)]">
-              <Target className="size-3" />
-              locked in
-            </div>
-          )}
-
           <div className="flex items-start justify-center gap-6 md:gap-10 mb-4">
             <DigitGroup value={elapsed.days} label="days" pulse={false} />
             <DigitGroup value={elapsed.hours} label="hrs" pulse={false} />
@@ -125,7 +118,7 @@ export function HeroTimer({ tasks, mode, showLockInTip = false }: HeroTimerProps
           ? "bg-gradient-to-br from-red-900/80 via-red-800/60 to-red-900/40 dark:from-red-950/80 dark:via-red-900/60 dark:to-red-950/40"
           : isCompleted
             ? "bg-gradient-to-br from-green-900/40 via-emerald-800/30 to-green-900/20 dark:from-green-950/50 dark:via-emerald-900/30 dark:to-green-950/20"
-            : "bg-gradient-to-br from-purple-500/90 via-violet-600 to-indigo-700 dark:from-purple-800/90 dark:via-violet-900 dark:to-indigo-950"
+            : "bg-[oklch(48%_0.22_290)]"
       }`}
     >
       {/* Noise overlay */}
@@ -137,9 +130,6 @@ export function HeroTimer({ tasks, mode, showLockInTip = false }: HeroTimerProps
           backgroundSize: "150px 150px",
         }}
       />
-      {/* Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_25%,rgba(255,255,255,0.1),transparent_55%)] pointer-events-none" />
-
       <div className="relative z-10 text-center">
         {isOverdue && (
           <div className="inline-block mb-3 px-3 py-0.5 rounded-full bg-red-500/55 text-[0.6rem] font-bold tracking-[0.16em] uppercase text-white/85 font-[family-name:var(--font-display)]">
